@@ -19,6 +19,10 @@ sources:
 
           - name: current_price_usd
             description: "Current market price in USD"
+            data_tests:
+              - not_null:
+                  config:
+                    severity: warn
 
           - name: snapshot_ts
             description: "Timestamp of the snapshot in UTC"
