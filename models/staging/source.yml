@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data ingested by Apache Airflow"
+    database: dwh
+    schema: raw
+
+    tables:
+      - name: coin_prices
+        description: "Cryptocurrency market snapshots collected from S3"
+
+        columns:
+          - name: id
+            description: "Unique identifier of a cryptocurrency"
+
+          - name: symbol
+            description: "Trading symbol of the cryptocurrency"
+
+          - name: current_price_usd
+            description: "Current market price in USD"
+
+          - name: snapshot_ts
+            description: "Timestamp of the snapshot in UTC"
+
+          - name: collected_date
+            description: "Collection date of the source partition"
+
+          - name: source_file
+            description: "Original source file from Amazon S3"
