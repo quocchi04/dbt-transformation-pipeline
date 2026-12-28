@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_coin
+    description: "Current cryptocurrency dimension"
+
+    columns:
+      - name: coin_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_coin_daily
+    description: "Daily cryptocurrency market metrics"
+
+    columns:
+      - name: coin_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_coin')
+                field: coin_id
