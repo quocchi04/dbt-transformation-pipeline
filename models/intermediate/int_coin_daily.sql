@@ -1,8 +1,6 @@
 with hourly_prices as (
     select
         coin_id,
-        coin_name,
-        symbol,
         snapshot_ts,
         (snapshot_ts at time zone 'UTC')::date as price_date,
         price_usd
@@ -11,8 +9,6 @@ with hourly_prices as (
 daily_prices as (
     select
         coin_id,
-        (array_agg(coin_name order by snapshot_ts desc))[1] as coin_name,
-        (array_agg(symbol order by snapshot_ts desc))[1] as symbol,
         price_date,
         (array_agg(price_usd order by snapshot_ts asc)
             filter (where price_usd is not null))[1] as open_price,

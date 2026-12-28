@@ -32,7 +32,6 @@ window_metric as (
 calculate_metric as (
     select
         coin_id,
-        coin_name,
         price_date,
         open_price,
         high_price,
@@ -48,7 +47,7 @@ calculate_metric as (
         -- Intraday return
         (close_price - open_price) / nullif(open_price, 0) * 100 as intraday_return_pct,
         -- daily price range
-        (high_price - low_price) / nullif(low_price, 0) * 100 as daily_range_pct,
+        (high_price - low_price) / nullif(open_price, 0) * 100 as daily_range_pct,
         -- moving average
         case
             when valid_days_7d = 7
